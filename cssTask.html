@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>IT NINJAS</title>
+
+    <style>
+        img {
+            position: relative;
+            top: 0.8em;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #ffffff;
+        }
+
+        header {
+            background: #000000;
+            color: white;
+            display: flex;
+            align-items: baseline;
+            padding: 10px 20px;
+        }
+
+        header img {
+            height: 45px;
+            margin-right: 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+            flex-grow: 1;
+            color: #ffffff;
+        }
+
+        nav {
+            background: #000000;
+            padding: 1px 20px;
+            text-align: right;
+            top: 0.2em;
+    
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 18px;
+        }
+
+        section {
+            padding: 30px;
+            display: none;
+        }
+
+        #docs:target,
+        #labs:target,
+        #exams:target,
+        #about:target {
+            display: block;
+        }
+
+        h2, h1 {
+            color: #000000;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <img src="https://it-ninjas.ch/img/svg/Ninja%20Elements_kopf.svg" alt="Logo">
+    <h1>IT NINJAS</h1>
+</header>
+
+<nav>
+    <a href="#docs">Docs</a>
+    <a href="#labs">Labs</a>
+    <a href="#exams">Exams</a>
+    <a href="#about">About</a>
+</nav>
+
+<section id="docs">
+    <h1>Erstelle eine Seite mit Header und Navigation!</h1>
+    <p>Mach' diese Seite nach! Wir wollen den Header inkl. Logo sowie die Links 'Docs', 'Labs', 'Exams', 'About'</p>
+
+    <h3>Vorgehen</h3>
+    <p>Mache zuerst eine Skizze des Layouts. Tipp: Evtl. kannst du ein leeres Div zur
+        Trennung von Bild und Navigation brauchen, das den gesamten restlichen Platz 
+        beansprucht.
+    </p>
+</section>
+
+<section id="labs">
+    <h2>Labs</h2>
+</section>
+
+<section id="exams">
+    <h2>Exams</h2>
+</section>
+
+<section id="about">
+    <h2>About</h2>
+</section>
+
+</body>
+</html>
