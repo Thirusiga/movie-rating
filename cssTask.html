@@ -5,11 +5,6 @@
     <title>IT NINJAS</title>
 
     <style>
-        img {
-            position: relative;
-            top: 0.8em;
-        }
-
         body {
             font-family: Arial, sans-serif;
             margin: 0;
@@ -20,7 +15,7 @@
             background: #000000;
             color: white;
             display: flex;
-            align-items: baseline;
+            align-items: center;
             padding: 10px 20px;
         }
 
@@ -33,22 +28,29 @@
             margin: 0;
             font-size: 28px;
             flex-grow: 1;
-            color: #ffffff;
         }
 
         nav {
             background: #000000;
-            padding: 1px 20px;
-            text-align: right;
-            top: 0.2em;
-    
+            padding: 10px 20px;
+            text-align: right; 
         }
 
         nav a {
             color: white;
             text-decoration: none;
-            margin-left: 25px;
+            margin: 20px;
             font-size: 18px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+
+        #docs:target ~ nav a[href="#docs"],
+        #labs:target ~ nav a[href="#labs"],
+        #exams:target ~ nav a[href="#exams"],
+        #about:target ~ nav a[href="#about"] {
+            color: white;
         }
 
         section {
@@ -63,8 +65,14 @@
             display: block;
         }
 
-        h2, h1 {
-            color: #000000;
+        h3 {
+            font-size: 28px;
+            font-weight: normal;
+        }
+
+        .sans-serif {
+            font-family: sans-serif;
+            font-size: 16px;
         }
     </style>
 </head>
@@ -85,10 +93,12 @@
 
 <section id="docs">
     <h1>Erstelle eine Seite mit Header und Navigation!</h1>
-    <p>Mach' diese Seite nach! Wir wollen den Header inkl. Logo sowie die Links 'Docs', 'Labs', 'Exams', 'About'</p>
+    <p class="sans-serif">Mach' diese Seite nach! Wir wollen den Header inkl. Logo sowie die Links 'Docs', 'Labs', 'Exams', 'About'</p>
 
     <h3>Vorgehen</h3>
-    <p>Mache zuerst eine Skizze des Layouts. Tipp: Evtl. kannst du ein leeres Div zur
+
+    <p>
+        Mache zuerst eine Skizze des Layouts. Tipp: Evtl. kannst du ein leeres Div zur
         Trennung von Bild und Navigation brauchen, das den gesamten restlichen Platz 
         beansprucht.
     </p>

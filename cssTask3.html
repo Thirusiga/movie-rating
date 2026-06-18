@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aufgabe 3 - Info-Box</title>
+    <style>
+        /* Das ist die Schriftart und der normale Hintergrund der Webseite */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        /* Das hier ist der "Blindtext" im Hintergrund, damit die Seite voll aussieht */
+        .hintergrund-text {
+            color: #666;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* COOKIE-BOX */
+        .cookie-banner {
+            /* Fixiert die Box am unteren Bildschirmrand */
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            
+            /* Design der Box: weisser Hintergrund, grauer Rand oben */
+            background-color: white;
+            border-top: 2px solid #ccc;
+            padding: 20px;
+            
+            /* Sorgt dafür, dass der Text in der mitte ist */
+            text-align: center;
+            
+            
+            box-shadow: 0 -5px 10px rgba(0,0,0,0.1);
+            
+            /* Verhindert, dass die Box wegen dem Padding breiter als der Bildschirm wird */
+            box-sizing: border-box; 
+        }
+
+        /* Der Text in der Cookie-Box */
+        .cookie-banner p {
+            margin: 0 0 15px 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        /* ROTE BUTTON */
+        .cookie-button {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 20px; /* Macht den Button rund */
+            cursor: pointer; /* Zeigt die Hand beim Drüberfahren */
+            box-shadow: 0 3px 5px rgba(0,0,0,0.2); /* 3D-Effekt */
+        }
+
+        /* Wenn man mit der Maus über den Button fährt, wird er etwas dunkler */
+        .cookie-button:hover {
+            background-color: darkred;
+        }
+    </style>
+</head>
+<body>
+
+  
+    <div class="hintergrund-text">
+        <h1>Willkommen auf meiner Webseite</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna. Nunc viverra imperdiet enim. Fusce est. Vivamus a tellus. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.</p>
+        <p>Aenean nec lorem. In porttitor. Donec laoreet nonummy augue. Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy. Fusce aliquet pede non pede. Suspendisse dapibus lorem pellentesque magna. Integer nulla. Donec blandit feugiat ligula. Donec hendrerit, felis et imperdiet euismod, purus ipsum pretium metus, in lacinia nulla nisl eget sapien.</p>
+    </div>
+
+    <div class="cookie-banner" id="cookieBox">
+        <p>Bei uns sind Sie das Produkt! Beim Klick auf "Einverstanden" verpflichten Sie sich, für immer gratis für uns zu arbeiten. :)</p>
+        <button class="cookie-button" onclick="schliesseBox()">Einverstanden</button>
+    </div>
+
+    <script>
+        function schliesseBox() {
+            document.getElementById('cookieBox').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
