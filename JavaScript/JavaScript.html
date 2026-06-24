@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hunde API</title>
+</head>
+<body>
+
+    <h1>Hunde Bilder Generator</h1>
+
+    <button onclick="holeHund()">Klick mich für  Hund</button>
+
+    <br><br>
+
+    <img id="meinHundBild" src="" width="300">
+
+    <script>
+        function holeHund() {
+            
+            // 1. API aufrufen
+            fetch("https://dog.ceo/api/breeds/image/random")
+                // 2. Antwort in Text/JSON umwandeln
+                .then(function(antwort) {
+                    return antwort.json();
+                })
+                // 3. Den Link in das Bild packen
+                .then(function(daten) {
+                    // Wir suchen das Bild und ändern die src (Quelle)
+                    document.getElementById("meinHundBild").src = daten.message;
+                });
+                
+        }
+    </script>
+
+</body>
+</html>
