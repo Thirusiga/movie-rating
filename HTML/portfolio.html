@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Portfolio</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #5f5fb2;
+        }
+
+        header {
+            background: #ca54a1;
+            color: rgb(119, 69, 142);
+            padding: 20px;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        nav {
+            background: #a14ab3;
+            text-align: center;
+            padding: 10px;
+        }
+
+        nav a {
+            color: rgb(66, 34, 93);
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 18px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        section {
+            padding: 30px;
+            display: none;
+        }
+
+        #about:target,
+        #hobbies:target,
+        #contact:target {
+            display: block;
+        }
+
+        .card {
+            background: rgb(126, 177, 215);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 300px;
+            box-shadow: 0 0 10px rgba(255, 0, 195, 0.862);
+        }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #ca5da7;
+        }
+
+        a.link {
+            color: #774077;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1> My Portfolio</h1>
+</header>
+
+<nav>
+    <a href="#about">About me</a>
+    <a href="#hobbies">Hobbys</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+    <h2>About me</h2>
+    <div class="card">
+        <img src="https://via.placeholder.com/300x200" alt="A picture of me">
+        <p>Hello! My name is Thirusiga Thiruarulchelvan, I'm 16 years old.</p>
+        <p>I'm doing an apprenticeship as an IT application specialist.</p>
+    </div>
+</section>
+
+<section id="hobbies">
+    <h2>My Hobbys</h2>
+    <div class="card">
+        <p><a class="link" href="https://www.fcattiswil.ch/" target="_blank">Soccer</a></p>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <div class="card">
+        <p>Email: <a class="link" href="mailto:thirusiga2009@outlook.com">thirusiga2009@outlook.com</a></p>
+        <p>GitHub: <a class="link" href="https://github.com" target="_blank">My GitHub account</a></p>
+    </div>
+</section>
+
+</body>
+</html>
