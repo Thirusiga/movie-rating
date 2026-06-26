@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analoge Uhr</title>
+    <style>
+        /* Bringt die Uhr genau in die Mitte des Bildschirms */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+            margin: 0;
+        }
+
+        /* Das runde Ziffernblatt der Uhr */
+        .uhr {
+            width: 300px;
+            height: 300px;
+            border: 10px solid #333;
+            border-radius: 50%;
+            background-color: white;
+            position: relative; 
+        }
+
+        /* Der Punkt genau in der Mitte der Uhr */
+        .uhr::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: black;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10; /* Damit der Punkt über den Zeigern liegt */
+        }
+
+        /* Gemeinsame Styles für alle Zeiger */
+        .zeiger {
+            position: absolute;
+            bottom: 50%; /* Startet genau in der Mitte */
+            left: 50%;
+            transform-origin: bottom; /* Der Zeiger soll sich um sein unteres Ende drehen */
+            transform: translateX(-50%) rotate(0deg);
+            border-radius: 4px;
+        }
+
+        
+        #stunden {
+            width: 8px;
+            height: 60px;
+            background-color: black;
+        }
+
+        
+        #minuten {
+            width: 6px;
+            height: 90px;
+            background-color: #555;
+        }
+
+        #sekunden {
+            width: 3px;
+            height: 100px;
+            background-color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clock">
+        <div id="hours" class="pointer"></div>
+        <div id="minutes" class="pointer"></div>
+        <div id="seconds" class="pointer"></div>
+    </div>
+
+    <script>
+        // Diese Funktion läuft jede Sekunde und aktualisiert die Zeiger
+        function updateClock() {
+            // 1. Die aktuelle Uhrzeit holen
+            var now = new Date();
+            var hours = now.getHours();
+            var minutes = now.getMinutes();
+            var seconds = now.getSeconds();
+
+            // 2. Berechnen, wie viel Grad sich die Zeiger drehen müssen
+            // Ein Kreis hat 360 Grad. 
+            var sekundenGrad = seconds * 6; // 360 Grad / 60 Sekunden = 6 Grad pro Sekunde
+            var minutenGrad = minutes * 6;  // 360 Grad / 60 Minuten = 6 Grad pro Minute
+            var stundenGrad = (hours * 30) + (minutes * 0.5); // 360 Grad / 12 Stunden = 30 Grad pro Stunde
+
+            // 3. Die Zeiger im HTML mit CSS drehen (transform: rotate)
+            document.getElementById("seconds").style.transform = "translateX(-50%) rotate(" + sekundenGrad + "deg)";
+            document.getElementById("minutes").style.transform = "translateX(-50%) rotate(" + minutenGrad + "deg)";
+            document.getElementById("hours").style.transform = "translateX(-50%) rotate(" + stundenGrad + "deg)";
+        }
+
+        updateClock();
+
+        setInterval(updateClock, 1000);
+    </script>
+
+</body>
+</html>

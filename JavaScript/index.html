@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Nummern Liste</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        input {
+            width: 300px;
+            padding: 10px;
+        }
+
+        button {
+            margin: 5px;
+            padding: 10px;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Nummern Liste</h1>
+
+    <p>Zahlen mit Komma trennen:</p>
+
+    <input
+        type="text"
+        id="numbersInput"
+        placeholder="z.B. 5,10,3,8"
+    >
+
+    <button onclick="saveNumbers()">
+        Liste speichern
+    </button>
+
+    <hr>
+
+    <button onclick="findMax()">Grösste Zahl</button>
+    <button onclick="findMin()">Kleinste Zahl</button>
+    <button onclick="sumEven()">Summe gerade Zahlen</button>
+    <button onclick="sumOdd()">Summe ungerade Zahlen</button>
+    <button onclick="sortNumbers()">Sortieren</button>
+    <button onclick="sumAll()">Alles zusammenrechnen</button>
+    <button onclick="average()">Durchschnitt</button>
+
+    <div id="result"></div>
+
+    <script>
+
+        let numbers = [];
+
+        function saveNumbers() {
+
+            const input = document.getElementById("numbersInput").value;
+
+            const parts = input.split(",");
+
+            const tempNumbers = [];
+
+            for (let part of parts) {
+
+                const number = Number(part.trim());
+
+                if (isNaN(number)) {
+                    alert("Bitte nur Zahlen eingeben!");
+                    return;
+                }
+
+                tempNumbers.push(number);
+            }
+
+            numbers = tempNumbers;
+
+            document.getElementById("result").innerText =
+                "Liste gespeichert: " + numbers.join(", ");
+        }
+
+        function findMax() {
+
+            const max = Math.max(...numbers);
+
+            document.getElementById("result").innerText =
+                "Grösste Zahl: " + max;
+        }
+
+        function findMin() {
+
+            const min = Math.min(...numbers);
+
+            document.getElementById("result").innerText =
+                "Kleinste Zahl: " + min;
+        }
+
+        function sumEven() {
+
+            let sum = 0;
+
+            for (let number of numbers) {
+
+                if (number % 2 === 0) {
+                    sum += number;
+                }
+            }
+
+            document.getElementById("result").innerText =
+                "Summe gerade Zahlen: " + sum;
+        }
+
+        function sumOdd() {
+
+            let sum = 0;
+
+            for (let number of numbers) {
+
+                if (number % 2 !== 0) {
+                    sum += number;
+                }
+            }
+
+            document.getElementById("result").innerText =
+                "Summe ungerade Zahlen: " + sum;
+        }
+
+        function sortNumbers() {
+
+            const sorted = [...numbers];
+
+            sorted.sort(function(a, b) {
+                return a - b;
+            });
+
+            document.getElementById("result").innerText =
+                "Sortiert: " + sorted.join(", ");
+        }
+
+        function sumAll() {
+
+            let sum = 0;
+
+            for (let number of numbers) {
+                sum += number;
+            }
+
+            document.getElementById("result").innerText =
+                "Gesamtsumme: " + sum;
+        }
+
+        function average() {
+
+            let sum = 0;
+
+            for (let number of numbers) {
+                sum += number;
+            }
+
+            const average = sum / numbers.length;
+
+            document.getElementById("result").innerText =
+                "Durchschnitt: " + average;
+        }
+
+    </script>
+
+</body>
+</html>
