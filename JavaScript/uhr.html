@@ -70,36 +70,36 @@
 </head>
 <body>
 
-    <div class="uhr">
-        <div id="stunden" class="zeiger"></div>
-        <div id="minuten" class="zeiger"></div>
-        <div id="sekunden" class="zeiger"></div>
+    <div class="clock">
+        <div id="hours" class="pointer"></div>
+        <div id="minutes" class="pointer"></div>
+        <div id="seconds" class="pointer"></div>
     </div>
 
     <script>
         // Diese Funktion läuft jede Sekunde und aktualisiert die Zeiger
-        function aktualisiereUhr() {
+        function updateClock() {
             // 1. Die aktuelle Uhrzeit holen
-            var jetzt = new Date();
-            var stunden = jetzt.getHours();
-            var minuten = jetzt.getMinutes();
-            var sekunden = jetzt.getSeconds();
+            var now = new Date();
+            var hours = now.getHours();
+            var minutes = now.getMinutes();
+            var seconds = now.getSeconds();
 
             // 2. Berechnen, wie viel Grad sich die Zeiger drehen müssen
             // Ein Kreis hat 360 Grad. 
-            var sekundenGrad = sekunden * 6; // 360 Grad / 60 Sekunden = 6 Grad pro Sekunde
-            var minutenGrad = minuten * 6;  // 360 Grad / 60 Minuten = 6 Grad pro Minute
-            var stundenGrad = (stunden * 30) + (minuten * 0.5); // 360 Grad / 12 Stunden = 30 Grad pro Stunde
+            var sekundenGrad = seconds * 6; // 360 Grad / 60 Sekunden = 6 Grad pro Sekunde
+            var minutenGrad = minutes * 6;  // 360 Grad / 60 Minuten = 6 Grad pro Minute
+            var stundenGrad = (hours * 30) + (minutes * 0.5); // 360 Grad / 12 Stunden = 30 Grad pro Stunde
 
             // 3. Die Zeiger im HTML mit CSS drehen (transform: rotate)
-            document.getElementById("sekunden").style.transform = "translateX(-50%) rotate(" + sekundenGrad + "deg)";
-            document.getElementById("minuten").style.transform = "translateX(-50%) rotate(" + minutenGrad + "deg)";
-            document.getElementById("stunden").style.transform = "translateX(-50%) rotate(" + stundenGrad + "deg)";
+            document.getElementById("seconds").style.transform = "translateX(-50%) rotate(" + sekundenGrad + "deg)";
+            document.getElementById("minutes").style.transform = "translateX(-50%) rotate(" + minutenGrad + "deg)";
+            document.getElementById("hours").style.transform = "translateX(-50%) rotate(" + stundenGrad + "deg)";
         }
 
-        aktualisiereUhr();
+        updateClock();
 
-        setInterval(aktualisiereUhr, 1000);
+        setInterval(updateClock, 1000);
     </script>
 
 </body>
