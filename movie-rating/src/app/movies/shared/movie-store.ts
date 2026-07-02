@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { Movie } from './movie';
 import { Observable } from 'rxjs';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient } from '@angular/common/types/http';
 
 @Injectable({
   providedIn: 'root'
@@ -14,4 +14,9 @@ export class MovieStore {
     getAll(): Observable<Movie[]> {
         return this.#http.get<Movie[]>(this.#apiUrl + '/movies');
 }
+
+delete(id: number): Observable<unknown> {
+    return this.#http.delete<unknown>(this.#apiUrl + `/movies/` + id);
+    }
 }
+

@@ -21,6 +21,15 @@
             title="Rating verringern"
             (click)="doRateDown()"
             [disabled]="movie().rating <= minRating()"
+
             > - </button>
+<button type="button"
+            class="btn btn-red"
+            aria-label="Film löschen"
+            title="Film löschen"
+            (click)="doDelete()"
+            > Löschen </button>
+
+<a [routerLink]="[movie().id]">Details</a>
 </div>
 </article>
